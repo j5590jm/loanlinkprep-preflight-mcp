@@ -1,0 +1,13 @@
+name: Pre-flight trap scan
+on:
+  pull_request:
+    paths: ["**/SKILL.md", "**/AGENTS.md", "**/mcp*.json"]
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./  # in your own repo: uses: <owner>/loanlinkprep-preflight-mcp@v1
+        with:
+          paths: "**/SKILL.md **/AGENTS.md **/mcp*.json"
+          fail-on: high

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.loanlinkprep/preflight-trap-verifier",
+  "title": "LoanLink Prep Pre-Flight Trap Verifier",
+  "description": "Zero-retention scan for predatory ToS, loan traps, data honeypots & MCP prompt injection.",
+  "version": "1.0.0",
+  "websiteUrl": "https://loanlinkprep.com/ai-bar/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://loanlinkprep.com/mcp"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+name: LoanLink Prep Pre-Flight Trap Scan
+description: Scan agent skill files, MCP configs, READMEs, and vendor terms for prompt injection, curl|bash installers, credential harvesting, and predatory clauses.
+branding:
+  icon: shield
+  color: orange
+inputs:
+  paths:
+    description: Space-separated glob patterns of files to scan (recursive ** supported).
+    required: true
+    default: "**/SKILL.md **/AGENTS.md **/mcp*.json"
+  fail-on:
+    description: "Fail the step when a scan reaches this level: caution, high, or never."
+    required: false
+    default: high
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install loanlinkprep-preflight
+      shell: bash
+      run: pip install --quiet "${{ github.action_path }}/sdk"
+    - name: Scan files
+      shell: bash
+      env:
+        LLP_PATHS: ${{ inputs.paths }}
+        LLP_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        set -f  # let the scanner expand ** itself instead of the shell
+        llp-preflight scan-files $LLP_PATHS --fail-on "$LLP_FAIL_ON"

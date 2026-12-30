@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loanlinkprep-preflight"
+version = "0.1.0"
+description = "Zero-retention pre-flight trap scanner for AI agents: predatory ToS, loan traps, data honeypots, and MCP prompt injection."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "LoanLink Prep", email = "jeff@loanlinkprep.com" }]
+keywords = ["mcp", "ai-agents", "prompt-injection", "security", "contract-review", "verification", "llm-tools"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Intended Audience :: Developers",
+  "Topic :: Security",
+  "Topic :: Software Development :: Libraries",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://loanlinkprep.com/ai-bar/"
+"Setup guide" = "https://loanlinkprep.com/ai-bar/connect/"
+"OpenAPI spec" = "https://loanlinkprep.com/openapi.json"
+
+[project.scripts]
+llp-preflight = "loanlinkprep_preflight.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
